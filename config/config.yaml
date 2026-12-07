@@ -1,0 +1,9 @@
+
+default_environment: qa
+
+environments:
+  qa:
+    base_url: "https://restful-booker.herokuapp.com"
+
+  uat:
+    base_url: "https://restful-booker.herokuapp.com"
