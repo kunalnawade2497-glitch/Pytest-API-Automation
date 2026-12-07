@@ -1,0 +1,23 @@
+
+# Core API Automation
+pytest
+requests
+
+# Reporting
+allure-pytest
+pytest-html
+
+# Parallel Execution
+pytest-xdist
+
+# Configuration Management
+PyYAML
+python-dotenv
+
+# Test Data and Schema Validation
+jsonschema
+Faker
+
+# Test Execution Utilities
+pytest-rerunfailures
+pytest-timeout
