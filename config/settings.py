@@ -25,3 +25,13 @@ if ENVIRONMENT not in config["environments"]:
     )
 
 BASE_URL = config["environments"][ENVIRONMENT]["base_url"]
+
+USERNAME = os.getenv(
+    "API_USERNAME",
+    config["credentials"]["username"]
+)
+
+PASSWORD = os.getenv(
+    "API_PASSWORD",
+    config["credentials"]["password"]
+)

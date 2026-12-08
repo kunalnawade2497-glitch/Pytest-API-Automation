@@ -1,20 +1,30 @@
 
-from api.base_api import BaseAPI
+def test_get_all_bookings(booking_api):
+
+    response = booking_api.get_all_bookings(timeout=30)
+
+    print("Status Code:", response.status_code)
+    print("Total Bookings:", len(response.json()))
+
+    assert response.status_code == 200
+    assert isinstance(response.json(), list)
 
 
-def test_base_api_get():
+def test_get_booking_by_id(booking_api):
 
-    api = BaseAPI()
+    booking_ids = booking_api.get_all_bookings(timeout=30).json()
 
-    try:
-        response = api.get("/booking", timeout=30)
+    assert len(booking_ids) > 0
 
-        assert response.status_code == 200
-        assert isinstance(response.json(), list)
+    booking_id = booking_ids[0]["bookingid"]
 
-        print("Base URL:", api.base_url)
-        print("Status Code:", response.status_code)
-        print("Total Bookings:", len(response.json()))
+    response = booking_api.get_booking_by_id(
+        booking_id,
+        timeout=30
+    )
 
-    finally:
-        api.close()
+    print("Booking ID:", booking_id)
+    print("Response:", response.json())
+
+    assert response.status_code == 200
+    assert isinstance(response.json(), dict)

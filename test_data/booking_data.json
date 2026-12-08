@@ -1,0 +1,25 @@
+
+{
+  "valid_booking": {
+    "firstname": "Kunal",
+    "lastname": "Automation",
+    "totalprice": 1500,
+    "depositpaid": true,
+    "bookingdates": {
+      "checkin": "2026-12-10",
+      "checkout": "2026-12-15"
+    },
+    "additionalneeds": "Breakfast"
+  },
+  "updated_booking": {
+    "firstname": "Kunal",
+    "lastname": "Updated",
+    "totalprice": 2000,
+    "depositpaid": true,
+    "bookingdates": {
+      "checkin": "2026-12-10",
+      "checkout": "2026-12-15"
+    },
+    "additionalneeds": "Lunch"
+  }
+}
