@@ -50,3 +50,57 @@ class ResponseValidator:
             f"Expected {key}={expected_value}, "
             f"but received {response_data.get(key)}"
         )
+
+    # --------------------------------------------------
+    # New Custom Assertions
+    # --------------------------------------------------
+
+    @staticmethod
+    def validate_response_is_json(response):
+        content_type = response.headers.get("Content-Type", "")
+
+        assert "application/json" in content_type.lower(), (
+            f"Expected JSON response, but received {content_type}"
+        )
+
+        try:
+            response.json()
+        except ValueError as error:
+            raise AssertionError(
+                "Response body is not valid JSON"
+            ) from error
+
+    @staticmethod
+    def validate_json_keys(response, expected_keys):
+        response_data = response.json()
+
+        missing_keys = [
+            key for key in expected_keys
+            if key not in response_data
+        ]
+
+        assert not missing_keys, (
+            f"Missing JSON keys: {missing_keys}"
+        )
+
+    @staticmethod
+    def validate_response_not_empty(response):
+        assert response.content, "Response body is empty"
+
+    @staticmethod
+    def validate_list_not_empty(response):
+        response_data = response.json()
+
+        assert isinstance(response_data, list), (
+            "Expected response to contain a list"
+        )
+
+        assert len(response_data) > 0, (
+            "Response list is empty"
+        )
+
+    @staticmethod
+    def validate_response_contains(response, expected_text):
+        assert expected_text in response.text, (
+            f"Expected text '{expected_text}' not found in response"
+        )

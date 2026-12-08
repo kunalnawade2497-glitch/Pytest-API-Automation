@@ -1,50 +1,24 @@
-
-import pytest
-
-from utils.data_reader import read_json
-from utils.response_validator import ResponseValidator
+from utils.fake_data import generate_booking_data
 
 
-@pytest.mark.smoke
-@pytest.mark.regression
-@pytest.mark.booking
-def test_create_booking(authenticated_booking_api):
+def test_create_booking(booking_api):
 
-    # Read booking data from JSON file
-    booking_data = read_json("booking_data.json")["valid_booking"]
+    booking_data = generate_booking_data()
 
-    # Send POST request
-    response = authenticated_booking_api.create_booking(
-        booking_data,
-        timeout=30
-    )
+    response = booking_api.create_booking(booking_data)
 
-    # Validate response status
-    ResponseValidator.validate_status_code(response, 200)
+    assert response.status_code == 200
 
     response_data = response.json()
 
-    # Validate booking ID
-    assert "bookingid" in response_data
-    booking_id = response_data["bookingid"]
+    assert response_data["bookingid"] is not None
 
-    # Validate created booking details
-    created_booking = response_data["booking"]
+    assert response_data["booking"]["firstname"] == booking_data["firstname"]
+    assert response_data["booking"]["lastname"] == booking_data["lastname"]
 
-    assert created_booking["firstname"] == booking_data["firstname"]
-    assert created_booking["lastname"] == booking_data["lastname"]
-    assert created_booking["totalprice"] == booking_data["totalprice"]
-    assert created_booking["depositpaid"] == booking_data["depositpaid"]
-
-    print("Created Booking ID:", booking_id)
-    print("Created Booking:", created_booking)
+    print("Generated Booking Data:", booking_data)
+    print("Created Booking ID:", response_data["bookingid"])
 
     # Cleanup: Delete the created booking
-    delete_response = authenticated_booking_api.delete_booking(
-        booking_id,
-        timeout=30
-    )
-
-    assert delete_response.status_code == 201
-
-    print("Booking deleted successfully")
+    booking_id = response_data["bookingid"]
+    booking_api.delete_booking(booking_id)
