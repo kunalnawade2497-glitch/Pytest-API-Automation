@@ -67,30 +67,29 @@ Pytest-API-Automation/
 │   │
 │   └── booking/
 │       ├── __init__.py
-│       ├── test_get_booking.py
-│       ├── test_create_booking.py
-│       ├── test_update_booking.py
-│       ├── test_delete_booking.py
-│       ├── test_booking_api.py
-│       ├── test_authenticated_booking.py
-│       ├── test_negative_booking.py
-│       ├── test_end_to_end_crud.py
-│       ├── test_response_validation.py
-│       ├── test_custom_assertions.py
-│       ├── test_schema_validation.py
 │       ├── test_api_performance.py
-│       └── test_concurrent_performance.py
+│       ├── test_authenticated_booking.py
+│       ├── test_booking_api.py
+│       ├── test_concurrent_performance.py
+│       ├── test_create_booking.py
+│       ├── test_delete_booking.py
+│       ├── test_end_to_end_crud.py
+│       ├── test_get_booking.py
+│       ├── test_negative_booking.py
+│       └── test_update_booking.py
 │
 ├── utils/
 │   ├── __init__.py
-│   ├── logger.py
 │   ├── data_reader.py
+│   ├── fake_data.py
+│   ├── logger.py
 │   ├── response_validator.py
-│   ├── schema_validator.py
-│   └── fake_data.py
+│   └── schema_validator.py
 │
 ├── reports/
+│
 ├── logs/
+│
 ├── .gitignore
 ├── pytest.ini
 ├── requirements.txt

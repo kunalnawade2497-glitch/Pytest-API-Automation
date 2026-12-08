@@ -2,22 +2,35 @@
 # Python cache
 __pycache__/
 *.py[cod]
+*.pyo
+
+# Pytest
+.pytest_cache/
 
 # IDE
 .idea/
+.vscode/
 
-# Test reports
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Generated reports
 reports/*
-results/*
 !reports/.gitkeep
 
-# Logs
+# Generated logs
 logs/*
 !logs/.gitkeep
 
-# Environment variables
-.env
+# Allure results
+results/
 
-# OS files
+# Operating system
 .DS_Store
 Thumbs.db
