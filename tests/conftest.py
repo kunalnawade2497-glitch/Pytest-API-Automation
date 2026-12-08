@@ -1,10 +1,34 @@
 
 import pytest
+
 from api.booking_api import BookingAPI
 from api.auth_api import AuthAPI
 from config.settings import USERNAME, PASSWORD
+from utils.logger import get_logger
 
-@pytest.fixture
+
+logger = get_logger("TestExecution")
+
+
+# --------------------------------------------------
+# Automatic Test Execution Logging
+# --------------------------------------------------
+
+@pytest.fixture(autouse=True)
+def log_test_execution(request):
+
+    logger.info("STARTED TEST: %s", request.node.nodeid)
+
+    yield
+
+    logger.info("FINISHED TEST: %s", request.node.nodeid)
+
+
+# --------------------------------------------------
+# Booking API Fixture
+# --------------------------------------------------
+
+@pytest.fixture(scope="function")
 def booking_api():
 
     api = BookingAPI()
@@ -14,11 +38,14 @@ def booking_api():
     api.close()
 
 
-@pytest.fixture
-def authenticated_booking_api():
+# --------------------------------------------------
+# Authenticated Booking API Fixture
+# --------------------------------------------------
+
+@pytest.fixture(scope="function")
+def authenticated_booking_api(booking_api):
 
     auth_api = AuthAPI()
-    booking_api = BookingAPI()
 
     try:
         # Generate authentication token
@@ -39,4 +66,3 @@ def authenticated_booking_api():
 
     finally:
         auth_api.close()
-        booking_api.close()

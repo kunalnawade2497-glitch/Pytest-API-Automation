@@ -1,4 +1,7 @@
+import  pytest
 
+@pytest.mark.smoke
+@pytest.mark.booking
 def test_get_all_bookings(booking_api):
 
     response = booking_api.get_all_bookings(timeout=30)
