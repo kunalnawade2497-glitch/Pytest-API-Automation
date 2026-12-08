@@ -6,14 +6,11 @@ pipeline {
     options {
         timestamps()
         disableConcurrentBuilds()
-        buildDiscarder(logRotator(
-            numToKeepStr: '10'
-        ))
+        buildDiscarder(logRotator(numToKeepStr: '10'))
         skipDefaultCheckout(true)
     }
 
     parameters {
-
         choice(
             name: 'ENVIRONMENT',
             choices: ['qa', 'uat'],
@@ -40,17 +37,16 @@ pipeline {
             steps {
                 echo 'Checking Python installation'
 
-                bat 'python --version'
+                bat '"C:\\Python314\\python.exe" --version'
 
                 echo 'Installing project dependencies'
 
-                bat 'python -m pip install -r requirements.txt'
+                bat '"C:\\Python314\\python.exe" -m pip install -r requirements.txt'
             }
         }
 
         stage('Run API Tests') {
             steps {
-
                 script {
                     if (!(params.WORKERS ==~ /^[1-9][0-9]*$/)) {
                         error('WORKERS must be a positive integer')
@@ -61,17 +57,14 @@ pipeline {
                 echo "Parallel Workers: ${params.WORKERS}"
 
                 withEnv(["ENV=${params.ENVIRONMENT}"]) {
-
-                    bat 'python -m pytest -n %WORKERS%'
+                    bat '"C:\\Python314\\python.exe" -m pytest -n %WORKERS%'
                 }
             }
         }
     }
 
     post {
-
         always {
-
             echo 'Publishing HTML Test Report'
 
             publishHTML(target: [
